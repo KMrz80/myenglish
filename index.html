@@ -1,0 +1,1006 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Katemrzenglish — репетитор английского</title>
+  <style>
+    :root {
+      --bg-gradient: linear-gradient(135deg, #ff6b9f, #ffb347, #7f5dff);
+      --primary: #ff6b9f;
+      --primary-dark: #e05586;
+      --accent: #ffe156;
+      --text-main: #111827;
+      --text-light: #f9fafb;
+      --card-bg: rgba(255, 255, 255, 0.96);
+      --shadow-soft: 0 18px 45px rgba(15, 23, 42, 0.25);
+      --radius-xl: 22px;
+      --transition-fast: 0.25s ease;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background-image: var(--bg-gradient);
+      background-attachment: fixed;
+      background-size: 200% 200%;
+      color: var(--text-main);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      padding: 24px;
+      animation: bgMove 18s ease-in-out infinite alternate;
+    }
+
+    @keyframes bgMove {
+      0% { background-position: 0% 0%; }
+      50% { background-position: 50% 50%; }
+      100% { background-position: 100% 100%; }
+    }
+
+    .site-wrap {
+      padding-top: 90px;
+      width: 100%;
+      max-width: 1080px;
+      background: radial-gradient(circle at top left, rgba(255,255,255,0.25), transparent 55%),
+                  radial-gradient(circle at bottom right, rgba(15,23,42,0.16), transparent 55%),
+                  rgba(248, 250, 252, 0.92);
+      backdrop-filter: blur(26px);
+      border-radius: 32px;
+      box-shadow: var(--shadow-soft);
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.7);
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 999;
+      width: 100%;
+      max-width: 1080px;
+
+      padding: 20px 32px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+      border-bottom: 1px solid rgba(148, 163, 184, 0.25);
+      background: linear-gradient(135deg, rgba(255,255,255,0.98), rgba(255,245,235,0.98));
+      backdrop-filter: blur(16px);
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.18);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .logo-badge {
+      width: 40px;
+      height: 40px;
+      border-radius: 999px;
+      background: radial-gradient(circle at 30% 20%, #ffe156, #ff6b9f);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #111827;
+      box-shadow: 0 10px 25px rgba(248, 113, 113, 0.55);
+      font-size: 18px;
+    }
+
+    .logo-text-main {
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #111827;
+    }
+
+    .logo-sub {
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    nav {
+      display: flex;
+      gap: 14px;
+      font-size: 14px;
+      flex-wrap: wrap;
+      justify-content: flex-end;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: #4b5563;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.35);
+      transition: background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast), color var(--transition-fast);
+      backdrop-filter: blur(12px);
+    }
+
+    nav a:hover {
+      background: #111827;
+      color: #f9fafb;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 20px rgba(15, 23, 42, 0.3);
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr);
+      gap: 28px;
+      padding: 32px clamp(20px, 4vw, 32px) 32px;
+      align-items: center;
+    }
+
+    .hero-left-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.9);
+      color: var(--text-light);
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      margin-bottom: 12px;
+    }
+
+    .hero-left-tag span {
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: #f97316;
+      font-size: 10px;
+    }
+
+    .hero-title {
+      font-size: clamp(30px, 4vw, 36px);
+      font-weight: 900;
+      letter-spacing: 0.03em;
+      text-transform: uppercase;
+      color: #0f172a;
+      margin-bottom: 12px;
+    }
+
+    .hero-title span {
+      background: linear-gradient(135deg, #ec4899, #eab308, #22c55e);
+      -webkit-background-clip: text;
+      color: transparent;
+    }
+
+    .hero-subtitle {
+      font-size: 16px;
+      color: #4b5563;
+      margin-bottom: 18px;
+    }
+
+    .hero-highlight {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 22px;
+    }
+
+    .hero-chip {
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 1);
+      border: 1px dashed rgba(248, 113, 113, 0.7);
+      font-size: 12px;
+      color: #b91c1c;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .hero-chip b {
+      font-size: 14px;
+    }
+
+    .hero-badges-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 22px;
+      font-size: 12px;
+    }
+
+    .hero-badge {
+      padding: 5px 9px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.9);
+      border: 1px solid rgba(148, 163, 184, 0.45);
+      color: #111827;
+    }
+
+    .hero-cta {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .btn-primary {
+      padding: 11px 20px;
+      border-radius: 999px;
+      border: none;
+      background: radial-gradient(circle at top left, #ffe156, #ff6b9f);
+      color: #111827;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      font-size: 13px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 16px 35px rgba(248, 113, 113, 0.45);
+      transition: transform var(--transition-fast), box-shadow var(--transition-fast), filter var(--transition-fast);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 20px 45px rgba(248, 113, 113, 0.6);
+      filter: brightness(1.05);
+    }
+
+    .btn-ghost {
+      padding: 10px 16px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.8);
+      background: rgba(255, 255, 255, 0.85);
+      color: #111827;
+      font-size: 13px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      transition: background var(--transition-fast), transform var(--transition-fast), box-shadow var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .btn-ghost:hover {
+      background: #111827;
+      color: #f9fafb;
+      border-color: transparent;
+      box-shadow: 0 10px 25px rgba(15, 23, 42, 0.35);
+      transform: translateY(-1px);
+    }
+
+    .hero-note {
+      font-size: 12px;
+      color: #6b7280;
+    }
+
+    .hero-note strong {
+      color: #111827;
+    }
+
+    .hero-right {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-card {
+      background: var(--card-bg);
+      border-radius: 26px;
+      padding: 18px 18px 16px;
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.32);
+      border: 1px solid rgba(148, 163, 184, 0.3);
+      max-width: 320px;
+      width: 100%;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-card::before {
+      content: "";
+      position: absolute;
+      inset: -120%;
+      background: conic-gradient(from 180deg, rgba(239,68,68,0.28), rgba(245,158,11,0.2), rgba(129,140,248,0.22), rgba(45,212,191,0.2));
+      opacity: 0.55;
+      mix-blend-mode: soft-light;
+      pointer-events: none;
+    }
+
+    .hero-card-inner {
+      position: relative;
+      z-index: 1;
+    }
+
+    .hero-card-tag {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #6b7280;
+      margin-bottom: 4px;
+    }
+
+    .hero-card-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 4px;
+    }
+
+    .hero-card-sub {
+      font-size: 12px;
+      color: #6b7280;
+      margin-bottom: 12px;
+    }
+
+    .hero-levels {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+      font-size: 11px;
+    }
+
+    .hero-levels span {
+      padding: 4px 8px;
+      border-radius: 999px;
+      border: 1px solid rgba(148, 163, 184, 0.65);
+      background: rgba(255,255,255,0.9);
+    }
+
+    .hero-card-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      margin-bottom: 10px;
+      color: #4b5563;
+    }
+
+    .hero-card-price {
+      font-weight: 800;
+      font-size: 15px;
+      color: #16a34a;
+    }
+
+    .hero-card-pill {
+      font-size: 10px;
+      padding: 3px 8px;
+      background: rgba(34, 197, 94, 0.12);
+      border-radius: 999px;
+      border: 1px solid rgba(22, 163, 74, 0.4);
+      color: #166534;
+    }
+
+    .hero-card-stats {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 11px;
+      color: #6b7280;
+    }
+
+    .hero-card-stat b {
+      display: block;
+      color: #111827;
+      font-size: 13px;
+    }
+
+    .hero-floating-label {
+      position: absolute;
+      top: 12px;
+      right: -10px;
+      padding: 7px 14px;
+      background: #0f172a;
+      color: #f9fafb;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      border-radius: 999px;
+      transform: rotate(8deg);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.6);
+    }
+
+    .hero-floating-label span {
+      color: #facc15;
+      font-weight: 700;
+    }
+
+    .hero-floating-note {
+      position: absolute;
+      bottom: -6px;
+      left: -6px;
+      background: #22c55e;
+      color: #052e16;
+      padding: 5px 11px;
+      font-size: 11px;
+      border-radius: 999px;
+      box-shadow: 0 12px 24px rgba(34, 197, 94, 0.5);
+    }
+
+    main {
+      padding: 0 24px 26px;
+    }
+
+    section {
+      margin-bottom: 24px;
+      border-radius: var(--radius-xl);
+      padding: 18px 18px 16px;
+      background: rgba(255, 255, 255, 0.96);
+      border: 1px solid rgba(226, 232, 240, 0.9);
+      box-shadow: 0 14px 30px rgba(15, 23, 42, 0.08);
+    }
+
+    section h2 {
+      font-size: 18px;
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      color: #0f172a;
+    }
+
+    section h2 span.icon {
+      width: 22px;
+      height: 22px;
+      border-radius: 999px;
+      background: rgba(251, 113, 133, 0.12);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 14px;
+    }
+
+    .pill-title {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: #6b7280;
+      margin-bottom: 6px;
+    }
+
+    .pill-title span {
+      width: 26px;
+      height: 1px;
+      background: linear-gradient(90deg, #fb7185, transparent);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr);
+      gap: 16px;
+      font-size: 14px;
+      color: #4b5563;
+    }
+
+    .about-list {
+      list-style: none;
+      display: grid;
+      gap: 8px;
+    }
+
+    .about-list li::before {
+      content: "★";
+      margin-right: 6px;
+      color: #f97316;
+      font-size: 11px;
+    }
+
+    .tag-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+      font-size: 11px;
+    }
+
+    .tag-line span {
+      padding: 4px 8px;
+      border-radius: 999px;
+      background: rgba(248, 250, 252, 0.9);
+      border: 1px dashed rgba(148, 163, 184, 0.7);
+    }
+
+    .format-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 12px;
+      font-size: 13px;
+      color: #4b5563;
+    }
+
+    .format-card {
+      padding: 10px 10px 9px;
+      border-radius: 18px;
+      border: 1px solid rgba(226, 232, 240, 0.95);
+      background: linear-gradient(135deg, rgba(254, 242, 242, 0.9), rgba(239, 246, 255, 0.98));
+    }
+
+    .format-card h3 {
+      font-size: 13px;
+      margin-bottom: 4px;
+      color: #111827;
+    }
+
+    .format-card h3 span {
+      font-size: 11px;
+      font-weight: 500;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #9ca3af;
+      margin-left: 4px;
+    }
+
+    .format-info {
+      margin-top: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      font-size: 11px;
+      color: #4b5563;
+    }
+
+    .format-pill {
+      padding: 3px 7px;
+      border-radius: 999px;
+      background: rgba(255,255,255,0.9);
+      border: 1px solid rgba(148, 163, 184, 0.6);
+    }
+
+    .prices-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 12px;
+      font-size: 14px;
+      color: #4b5563;
+    }
+
+    .price-card {
+      padding: 10px 12px 10px;
+      border-radius: 18px;
+      background: rgba(248, 250, 252, 0.95);
+      border: 1px solid rgba(226, 232, 240, 1);
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .price-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 10px;
+    }
+
+    .price-title {
+      font-weight: 700;
+      color: #111827;
+      font-size: 14px;
+    }
+
+    .price-value {
+      font-weight: 800;
+      font-size: 16px;
+      color: #16a34a;
+    }
+
+    .price-note {
+      font-size: 11px;
+      color: #6b7280;
+    }
+
+    .price-label {
+      font-size: 10px;
+      padding: 3px 8px;
+      border-radius: 999px;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      background: rgba(251, 191, 36, 0.18);
+      color: #92400e;
+      align-self: flex-start;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1.1fr);
+      gap: 18px;
+      font-size: 14px;
+      color: #4b5563;
+    }
+
+    .contact-list {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      margin-top: 6px;
+    }
+
+    .contact-list li a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    .contact-list li a:hover {
+      text-decoration: underline;
+    }
+
+    .contact-note {
+      font-size: 11px;
+      color: #6b7280;
+      margin-top: 8px;
+    }
+
+    .contact-form {
+      display: grid;
+      gap: 8px;
+    }
+
+    .field {
+      display: grid;
+      gap: 4px;
+      font-size: 12px;
+    }
+
+    .field label {
+      color: #6b7280;
+    }
+
+    .field input,
+    .field textarea {
+      border-radius: 12px;
+      border: 1px solid rgba(209, 213, 219, 1);
+      padding: 8px 10px;
+      font: inherit;
+      resize: vertical;
+      min-height: 36px;
+      outline: none;
+      background: #f9fafb;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast), background var(--transition-fast);
+    }
+
+    .field input:focus,
+    .field textarea:focus {
+      border-color: #fb7185;
+      box-shadow: 0 0 0 1px rgba(248, 113, 113, 0.5);
+      background: #ffffff;
+    }
+
+    .contact-form .btn-primary {
+      margin-top: 4px;
+      justify-content: center;
+      width: 100%;
+    }
+
+    .small-print {
+      font-size: 10px;
+      color: #9ca3af;
+      margin-top: 4px;
+      text-align: center;
+    }
+
+    footer {
+      padding: 10px 24px 14px;
+      font-size: 11px;
+      color: #6b7280;
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      border-top: 1px solid rgba(226, 232, 240, 0.9);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.96), rgba(239, 246, 255, 0.96));
+    }
+
+    footer a {
+      color: #2563eb;
+      text-decoration: none;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 800px) {
+      body {
+        padding: 18px 10px;
+      }
+
+      header {
+        padding: 16px 16px 10px;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      .hero {
+        grid-template-columns: minmax(0, 1fr);
+        padding: 22px 16px 22px;
+      }
+
+      main {
+        padding: 0 16px 18px;
+      }
+
+      footer {
+        padding: 10px 16px 12px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title {
+        font-size: 26px;
+      }
+
+      section {
+        padding: 14px 12px 12px;
+      }
+
+      .site-wrap {
+        border-radius: 24px;
+      }
+    }
+  </style>
+</head>
+<body style="padding-top: 90px;">
+  <div class="site-wrap">
+    <header>
+      <div class="logo">
+        <div class="logo-badge">En</div>
+        <div>
+          <div class="logo-text-main">Katemrzenglish</div>
+          <div class="logo-sub">Репетитор английского • онлайн и офлайн</div>
+        </div>
+      </div>
+      <button class="burger" id="burger" aria-label="Открыть меню">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+      <nav>
+        <a href="#about">Обо мне</a>
+        <a href="#format">Формат</a>
+        <a href="#prices">Стоимость</a>
+        <a href="#contact">Записаться</a>
+      </nav>
+    </header>
+
+    <section class="hero" id="top">
+      <div>
+        <div class="hero-left-tag"><span>ENGLISH</span> ярко, понятно, по‑человечески</div>
+        <h1 class="hero-title">Английский <span>для жизни, учебы и проектов</span></h1>
+        <p class="hero-subtitle">Помогаю полюбить английский, заговорить увереннее и перестать бояться ошибок. Работаю с подростками и взрослыми, опираюсь на реальные задачи и интересы ученика.</p>
+        <div class="hero-highlight">
+          <div class="hero-chip"><b>1:1</b> индивидуальные занятия</div>
+          <div class="hero-chip"><b>ONLINE</b> Zoom / Discord / Telegram</div>
+          <div class="hero-chip"><b>RU + EN</b> объяснения на русском и английском</div>
+        </div>
+        <div class="hero-badges-row">
+          <div class="hero-badge">Школьная программа + разговорный</div>
+          <div class="hero-badge">Подготовка к поездкам и учебе</div>
+          <div class="hero-badge">Акцент на разговоре и практике</div>
+        </div>
+        <div class="hero-cta">
+          <button class="btn-primary" onclick="scrollToId('contact')">
+            Записаться на пробный урок
+            <span>→</span>
+          </button>
+          <button class="btn-ghost" onclick="scrollToId('prices')">
+            Узнать стоимость
+          </button>
+        </div>
+        <p class="hero-note"><strong>Пробный 25‑минутный урок</strong> — знакомство, мини‑диагностика и план занятий.</p>
+      </div>
+
+      <div class="hero-right">
+        <div class="hero-card">
+          <div class="hero-card-inner">
+            <div class="hero-card-tag">Карта занятий</div>
+            <div class="hero-card-title">Твой английский сегодня</div>
+            <div class="hero-card-sub">Выбираем цель, формат и темп — без стресса и скучных правил.</div>
+            <div class="hero-levels">
+              <span>A1–A2 • база</span>
+              <span>B1–B2 • уверенное общение</span>
+              <span>Homework‑support</span>
+            </div>
+            <div class="hero-card-row">
+              <div>
+                <div>Индивидуальное занятие, 60 мин</div>
+                <div class="hero-card-price">от 1&nbsp;500 ₽</div>
+              </div>
+              <div class="hero-card-pill">+ чек‑лист после урока</div>
+            </div>
+            <div class="hero-card-stats">
+              <div class="hero-card-stat">
+                <b>Гибкий график</b>
+                будни и выходные по договоренности
+              </div>
+              <div class="hero-card-stat">
+                <b>Фокус на тебе</b>
+                занятия только 1:1, без групп
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="hero-floating-label">Пробный урок <span>0 ₽</span></div>
+        <div class="hero-floating-note">Можно начать с одной недели и продлить.</div>
+      </div>
+    </section>
+
+    <main>
+      <section id="about">
+        <div class="pill-title"><span></span> немного обо мне</div>
+        <h2><span class="icon">🙂</span> Привет! Я ваш репетитор английского</h2>
+        <div class="about-grid">
+          <div>
+            <p>Работаю с подростками и взрослыми, для которых английский — это не только оценки в дневнике, но и возможность смотреть фильмы, путешествовать, общаться и запускать свои проекты.</p>
+            <p style="margin-top:8px;">Соединяю живую разговорную практику, системную грамматику и творческие задания: мини‑диалоги, сторителлинг, игры, проекты, связанные с интересами ученика.</p>
+            <div class="tag-line">
+              <span>#без_страха_говорить</span>
+              <span>#простые_объяснения</span>
+              <span>#разговор_с_первого_урока</span>
+            </div>
+          </div>
+          <div>
+            <ul class="about-list">
+              <li>Помощь со школьной программой (5–11 классы).</li>
+              <li>Разговорный английский для путешествий и общения.</li>
+              <li>Подготовка к собеседованиям и поступлению.</li>
+              <li>Разбор фильмов, песен, сериалов на уроке.</li>
+              <li>Гибкий темп и формат под вашу загрузку.</li>
+            </ul>
+          </div>
+        </div>
+      </section>
+
+      <section id="format">
+        <div class="pill-title"><span></span> как проходят занятия</div>
+        <h2><span class="icon">📺</span> Формат и подход</h2>
+        <div class="format-grid">
+          <div class="format-card">
+            <h3>Онлайн‑занятия<span>Zoom / Discord</span></h3>
+            <p>Удобная платформа, доступ к доске, материалам и записям при необходимости.</p>
+            <div class="format-info">
+              <div class="format-pill">60 минут</div>
+              <div class="format-pill">1–2 раза в неделю</div>
+            </div>
+          </div>
+          <div class="format-card">
+            <h3>Фокус на разговоре<span>Speaking first</span></h3>
+            <p>Каждый урок — реальные фразы и ситуации, а не только упражнения в тетради.</p>
+            <div class="format-info">
+              <div class="format-pill">Dialogues</div>
+              <div class="format-pill">Role‑plays</div>
+            </div>
+          </div>
+          <div class="format-card">
+            <h3>Грамматика без боли<span>Step by step</span></h3>
+            <p>Объясняю через примеры, визуальные схемы и сравнение с русским языком.</p>
+            <div class="format-info">
+              <div class="format-pill">Краткие конспекты</div>
+              <div class="format-pill">Домашка по желанию</div>
+            </div>
+          </div>
+          <div class="format-card">
+            <h3>Материалы<span>Everything ready</span></h3>
+            <p>Собираю для вас удобную папку: презентации, карточки, чек‑листы и ссылки.</p>
+            <div class="format-info">
+              <div class="format-pill">PDF + интерактив</div>
+              <div class="format-pill">Доступ 24/7</div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section id="prices">
+        <div class="pill-title"><span></span> стоимость занятий</div>
+        <h2><span class="icon">💸</span> Тарифы</h2>
+        <div class="prices-grid">
+          <div class="price-card">
+            <div class="price-header">
+              <div>
+                <div class="price-title">Пробный урок</div>
+                <div class="price-note">25 минут, онлайн</div>
+              </div>
+              <div class="price-value">0 ₽</div>
+            </div>
+            <div class="price-note">Знакомимся, обсуждаем ваши цели и составляем план.</div>
+            <div class="price-label">старт</div>
+          </div>
+
+          <div class="price-card">
+            <div class="price-header">
+              <div>
+                <div class="price-title">Индивидуальное занятие</div>
+                <div class="price-note">60 минут, онлайн</div>
+              </div>
+              <div class="price-value">1&nbsp;500–2&nbsp;000 ₽</div>
+            </div>
+            <div class="price-note">Точная стоимость зависит от уровня и задач. Обсуждаем на пробном уроке.</div>
+            <div class="price-label">основной тариф</div>
+          </div>
+
+          <div class="price-card">
+            <div class="price-header">
+              <div>
+                <div class="price-title">Мини‑курс 4 занятия</div>
+                <div class="price-note">4×60 минут, онлайн</div>
+              </div>
+              <div class="price-value">от 5&nbsp;600 ₽</div>
+            </div>
+            <div class="price-note">Экспресс‑подготовка к поездке, зачёту, выступлению или проекту.</div>
+            <div class="price-label">выгодно</div>
+          </div>
+        </div>
+      </section>
+
+      <section id="contact">
+        <div class="pill-title"><span></span> записаться на урок</div>
+        <h2><span class="icon">✉️</span> Напишите мне</h2>
+        <div class="contact-grid">
+          <div>
+            <p>Вы можете написать в удобный мессенджер или оставить заявку через форму — я отвечу в течение дня, уточню детали и предложу время для пробного занятия.</p>
+            <ul class="contact-list">
+              <li>Telegram: <a href="#" target="_blank">@ваш_ник</a></li>
+              <li>WhatsApp: <a href="tel:+7XXXXXXXXXX">+7 (XXX) XXX‑XX‑XX</a></li>
+              <li>Почта: <a href="mailto:youremail@example.com">youremail@example.com</a></li>
+            </ul>
+            <p class="contact-note">Можно сразу написать: кто вы (родитель/ученик), возраст, текущий уровень и цель на ближайшие 2–3 месяца.</p>
+          </div>
+          <div>
+            <form class="contact-form" action="https://forms.yandex.ru/u/692b0f8f6d2d73345e5ee0c3" method="post">
+              <div class="field">
+                <label for="name">Имя</label>
+                <input id="name" name="name" type="text" placeholder="Как к вам обращаться?" required />
+              </div>
+              <div class="field">
+                <label for="contact">Контакт</label>
+                <input id="contact" name="contact" type="text" placeholder="Телеграм / WhatsApp / e‑mail" required />
+              </div>
+              <div class="field">
+                <label for="message">Сообщение</label>
+                <textarea id="message" name="message" rows="3" placeholder="Напишите пару слов о себе и цели. Например: «9 класс, хочу подтянуть грамматику и разговорный»."></textarea>
+              </div>
+              <button class="btn-primary" type="submit">Отправить заявку</button>
+              <p class="small-print">Форма демонстрационная — подключите свой сервис форм или напишите контакт прямо в мессенджер.</p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div>© <span id="year"></span> Katemrzenglish. Все права защищены.</div>
+      <div>Сделано с любовью к английскому языку.</div>
+    </footer>
+  </div>
+
+  <script>
+    // текущий год в подвале
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // плавный скролл к секциям
+    function scrollToId(id) {
+      var el = document.getElementById(id);
+      if (!el) return;
+      window.scrollTo({
+        top: el.getBoundingClientRect().top + window.scrollY - 20,
+        behavior: 'smooth'
+      });
+    }
+
+    </script>
+</body>
+</html>
